@@ -9,6 +9,8 @@ import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.commands.Autos;
 import frc.robot.commands.ExampleCommand;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
@@ -30,6 +32,8 @@ public class RobotContainer {
   private final ShooterSubsystem m_shooterSubsystem = new ShooterSubsystem();
   private static final TelemetryManager Telemetry = new TelemetryManager();
 
+  private SendableChooser<Command> autoChooser = new SendableChooser<Command>();
+
   // private final IntakeSubsystem m_intakeSubsystem = new IntakeSubsystem();
   // private final ShooterSubsystem m_shooterSubsystem = new ShooterSubsystem();
   private final DriveBaseSubsystem m_driveSubsystem = new DriveBaseSubsystem();
@@ -41,7 +45,24 @@ public class RobotContainer {
   public RobotContainer() {
     // Configure the trigger bindings
 
+    // build auto chooser
+    setupAutoChooser();
+
+    // send the chooser
+    SmartDashboard.putData("autoChooser", autoChooser);
+
     configureBindings();
+  }
+
+  /**
+   * Ideally you would have a seperate class that would handle all auto work, 
+   * but our autos are quite simple, 
+   * so we have no issues with just keeping it inline
+   * @return
+   */
+  public void setupAutoChooser() {
+    autoChooser.addOption("no auto", Commands.none());
+    autoChooser.addOption("moveForwardAndShoot", Autos.moveForwardAndShoot(m_driveSubsystem, m_shooterSubsystem));
   }
 
   /**
@@ -71,7 +92,7 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // yay auto command
-    return Autos.moveForwardAndShoot(m_driveSubsystem, m_shooterSubsystem);
+    return autoChooser.getSelected();
   }
 
   public void periodic() {
