@@ -4,13 +4,16 @@
 
 package frc.robot.subsystems;
 
-import com.revrobotics.spark.SparkBase;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+import frc.robot.Constants.DriveBaseConstants;
 
 public class DriveBaseSubsystem extends SubsystemBase {
   private SparkMax motortopleft = null;
@@ -19,15 +22,12 @@ public class DriveBaseSubsystem extends SubsystemBase {
   private SparkMax motorbottomright = null;
   private DifferentialDrive drive;
   /** Creates a new ExampleSubsystem. */
-  public DriveBaseSubsystem(DifferentialDrive drive) {
-    this.drive = null;
-  }
-
   public DriveBaseSubsystem() {
-    motortopleft = new SparkMax(1, MotorType.kBrushless);
-    motortopright = new SparkMax(2, MotorType.kBrushless);
-    motorbottomleft = new SparkMax(3, MotorType.kBrushless);
-    motorbottomright = new SparkMax(4, MotorType.kBrushless);
+    this.drive = null;
+    motortopleft = new SparkMax(DriveBaseConstants.kFrontLeftID, MotorType.kBrushless);
+    motortopright = new SparkMax(DriveBaseConstants.kFrontRightID, MotorType.kBrushless);
+    motorbottomleft = new SparkMax(DriveBaseConstants.kBackLeftID, MotorType.kBrushless);
+    motorbottomright = new SparkMax(DriveBaseConstants.kBackRightID, MotorType.kBrushless);
 
     this.drive = null;
     SparkMaxConfig motortopleftconfig = new SparkMaxConfig();
@@ -35,10 +35,10 @@ public class DriveBaseSubsystem extends SubsystemBase {
     SparkMaxConfig motorbottomleftconfig = new SparkMaxConfig();
     SparkMaxConfig motorbottomrightconfig = new SparkMaxConfig();
 
-    motorbottomleftconfig.smartCurrentLimit(40);
-    motortopleftconfig.smartCurrentLimit(40);
-    motorbottomrightconfig.smartCurrentLimit(40);
-    motorbottomleftconfig.smartCurrentLimit(40);
+    motorbottomleftconfig.smartCurrentLimit(DriveBaseConstants.kMaxStallCurrent);
+    motortopleftconfig.smartCurrentLimit(DriveBaseConstants.kMaxStallCurrent);
+    motorbottomrightconfig.smartCurrentLimit(DriveBaseConstants.kMaxStallCurrent);
+    motorbottomleftconfig.smartCurrentLimit(DriveBaseConstants.kMaxStallCurrent);
 
     motortopleftconfig.inverted(false);
     motortoprightconfig.inverted(true);
@@ -48,20 +48,20 @@ public class DriveBaseSubsystem extends SubsystemBase {
 
     motorbottomleft.configure(
         motorbottomleftconfig,
-        SparkBase.ResetMode.kResetSafeParameters,
-        SparkBase.PersistMode.kPersistParameters);
+        ResetMode.kResetSafeParameters,
+        PersistMode.kPersistParameters);
     motortopleft.configure(
         motortopleftconfig,
-        SparkBase.ResetMode.kResetSafeParameters,
-        SparkBase.PersistMode.kPersistParameters);
+        ResetMode.kResetSafeParameters,
+        PersistMode.kPersistParameters);
     motorbottomright.configure(
         motorbottomrightconfig,
-        SparkBase.ResetMode.kResetSafeParameters,
-        SparkBase.PersistMode.kPersistParameters);
+        ResetMode.kResetSafeParameters,
+        PersistMode.kPersistParameters);
     motortopright.configure(
         motortoprightconfig,
-        SparkBase.ResetMode.kResetSafeParameters,
-        SparkBase.PersistMode.kPersistParameters);
+        ResetMode.kResetSafeParameters,
+        PersistMode.kPersistParameters);
 
     drive = new DifferentialDrive(motortopleft::set, motortopright::set);
   }
@@ -110,4 +110,5 @@ public class DriveBaseSubsystem extends SubsystemBase {
   public void simulationPeriodic() {
     // This method will be called once per scheduler run during simulation
   }
+
 }
