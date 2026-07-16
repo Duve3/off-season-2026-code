@@ -12,13 +12,15 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
+import frc.robot.Constants.IntakeConstants;
+
 public class IntakeSubsystem extends SubsystemBase {
   public final SparkMax intakeMotor;
   public final DigitalInput ballSensor;
   
   public IntakeSubsystem() {
-    intakeMotor = new SparkMax(13, MotorType.kBrushless);
-    ballSensor = new DigitalInput(0);
+    intakeMotor = new SparkMax(IntakeConstants.kIntakeMotorID, MotorType.kBrushless);
+    ballSensor = new DigitalInput(IntakeConstants.kIntakeSensorID);
   }
 
   public void intakeSpeed(double speed) {
