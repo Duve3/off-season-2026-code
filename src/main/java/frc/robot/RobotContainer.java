@@ -70,8 +70,8 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
-    return Commands.none();
+    // yay auto command
+    return Autos.moveForwardAndShoot(m_driveSubsystem, m_shooterSubsystem);
   }
 
   public void periodic() {

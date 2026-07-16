@@ -6,12 +6,19 @@ package frc.robot.commands;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.DriveBaseSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
 
 public final class Autos {
   /** Example static factory for an autonomous command. */
-  public static Command exampleAuto(ShooterSubsystem subsystem) {
-    return Commands.sequence(subsystem.shooterMethodCommand(), new ExampleCommand(subsystem));
+  public static Command moveForwardAndShoot(DriveBaseSubsystem drive, ShooterSubsystem shooter) {
+    return Commands.sequence(
+      new DriveCommand(drive, -0.5, 0),  // start moving away from hub (assumes starting at hub)
+      new DriveCommand(drive, 0, 0), // stop the robot
+      new ShootCommand(shooter), // begin shooting
+      Commands.waitSeconds(10), // keep shooting for 5 seconds
+      new StopShootingCommand(shooter) // stop the shooter
+      );
   }
 
   private Autos() {
